@@ -1,0 +1,39 @@
+server:
+  port: 8083
+
+
+spring:
+  application:
+    name: ROOM-SERVICE
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/room_db
+    username: postgres
+    password: root   # change as per your setup
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # create / update / validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+
+  spring:
+    redis:
+      host: localhost
+      port: 6379
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
